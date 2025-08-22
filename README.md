@@ -1,36 +1,116 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Running Log Client
 
-## Getting Started
+A modern Next.js frontend application for the Running Log Service. This application provides a beautiful, responsive interface for tracking running activities with real-time statistics and search functionality.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Add New Runs**: Form with date, title, distance (km/mi), and description
+- **Real-time Statistics**: Total, last 7 days, and current month distance summaries
+- **Search & Filter**: Search through your running history
+- **Responsive Design**: Works seamlessly on desktop and mobile devices
+- **Modern UI**: Clean, intuitive interface built with Tailwind CSS
+
+## Tech Stack
+
+- **Framework**: Next.js 14 with App Router
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Icons**: Lucide React
+- **Date Handling**: date-fns
+- **State Management**: React hooks with custom hooks
+
+## Prerequisites
+
+- Node.js 18+ 
+- npm or yarn
+- Running Log Service backend (Go microservice)
+
+## Setup Instructions
+
+1. **Install Dependencies**
+   ```bash
+   npm install
+   ```
+
+2. **Configure Environment**
+   Create a `.env.local` file in the root directory:
+   ```env
+   NEXT_PUBLIC_API_URL=http://localhost:8080/api
+   ```
+
+3. **Start the Backend Service**
+   Make sure your Go microservice is running on `http://localhost:8080`
+
+4. **Run the Development Server**
+   ```bash
+   npm run dev
+   ```
+
+5. **Open in Browser**
+   Navigate to `http://localhost:3000`
+
+## Project Structure
+
+```
+src/
+├── app/                    # Next.js app router
+│   ├── layout.tsx         # Root layout
+│   └── page.tsx           # Main page component
+├── components/             # React components
+│   ├── AddRunForm.tsx     # Form for adding new runs
+│   ├── SummaryStats.tsx   # Statistics display
+│   ├── RunsList.tsx       # List of running entries
+│   └── index.ts           # Component exports
+├── hooks/                  # Custom React hooks
+│   └── useRunningLog.ts   # Running log state management
+├── services/               # API services
+│   └── api.ts             # HTTP client for backend
+└── types/                  # TypeScript type definitions
+    └── running.ts         # Running log data types
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## API Integration
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The frontend integrates with the Running Log Service backend through the following endpoints:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `GET /api/runs` - Fetch all runs
+- `POST /api/runs` - Create new run
+- `PUT /api/runs/{id}` - Update existing run
+- `DELETE /api/runs/{id}` - Delete run
+- `GET /api/runs/summary` - Get summary statistics
 
-## Learn More
+## Development
 
-To learn more about Next.js, take a look at the following resources:
+- **TypeScript**: Full type safety with interfaces matching backend models
+- **Error Handling**: Comprehensive error handling with user-friendly messages
+- **Loading States**: Loading indicators and skeleton screens
+- **Responsive Design**: Mobile-first approach with Tailwind CSS
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Available Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
+- `npm run type-check` - Run TypeScript compiler
 
-## Deploy on Vercel
+## Future Enhancements
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Edit Functionality**: Inline editing of existing runs
+- **Data Export**: CSV/JSON export capabilities
+- **Charts & Analytics**: Visual representation of running progress
+- **User Authentication**: Multi-user support
+- **Offline Support**: Service worker for offline functionality
+- **Mobile App**: React Native or PWA capabilities
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
+
+## License
+
+This project is part of the Running Log Service prototype.
